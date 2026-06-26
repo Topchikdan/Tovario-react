@@ -1,0 +1,68 @@
+@import 'variables';
+@import 'fonts';
+@import 'base';
+@import 'Header';
+@import 'Footer';
+
+.sait-Error404 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 1;
+    min-height: 520px;
+    margin: 0;
+    padding: 64px 24px 90px;
+    background: url('/assets/brand/error-404-bg.svg') center / cover no-repeat;
+    text-align: center;
+
+    @include mobile {
+      min-height: 420px;
+      padding: 40px 16px 60px;
+    }
+  }
+
+  &__text {
+    margin: 0 0 36px;
+    max-width: 560px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(17px, 2.2vw, 22px);
+    line-height: 1.6;
+    color: var(--color-text);
+    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.6);
+  }
+
+  &__back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    width: 100%;
+    max-width: 320px;
+    height: 58px;
+    color: #fff;
+    background-color: var(--color-cta);
+    border: 0;
+    border-radius: var(--radius-md);
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 10px 26px rgba(134, 91, 191, 0.35);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+
+    &:hover {
+      background-color: var(--color-cta-hover);
+      transform: translateY(-1px);
+    }
+  }
+}

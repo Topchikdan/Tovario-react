@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+:root {
+  --color-primary: #188eaf;
+  --color-primary-dark: #136e88;
+  --color-accent: #26c5bf;
+  --color-accent-soft: #e3f7f6;
+  --color-cta: #865bbf;
+  --color-cta-hover: #714aa6;
+  --color-cta-soft: #efe6fb;
+  --color-sale: #d46e60;
+  --color-discount: #f09286;
+  --color-success: #3aa66f;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-text: #16191c;
+  --color-text-soft: #565a5f;
+  --color-muted: #94989d;
+  --color-border: #e8e9ec;
+  --color-border-strong: #d7d9dc;
+  --shadow-card: 0 2px 10px rgba(22, 25, 28, 0.06);
+  --shadow-card-hover: 0 14px 30px rgba(22, 25, 28, 0.12);
+  --shadow-panel: 0 4px 24px rgba(22, 25, 28, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-brand: 'Yiggivoo UC', 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'GT Eesti Pro Display', 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'Neris SemiBold', 'Inter', 'Segoe UI', sans-serif;
+  --font-button: 'Aquawax Fx Trial', 'Manrope', 'Segoe UI', sans-serif;
+  --font-numeric: 'Manrope', 'Inter', -apple-system, system-ui, sans-serif;
+  --page-max: 1280px;
+  --gap-xs: 8px;
+  --gap-sm: 16px;
+  --gap-md: 24px;
+  --gap-lg: 40px;
+  --transition-fast: 0.15s ease;
+  --transition: 0.25s ease;
+}
+
+@font-face {
+  font-family: "Yiggivoo UC";
+  src: url("/assets/fonts/Yiggivoo UC/Yiggivoo UC.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Yiggivoo UC";
+  src: url("/assets/fonts/Yiggivoo UC/Yiggivoo UC_I.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neris SemiBold";
+  src: url("/assets/fonts/neris/Neris-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Eesti Pro Display";
+  src: url("/assets/fonts/GT Eesti Pro Display/gteestiprodisplay_thin.otf") format("opentype");
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Eesti Pro Display";
+  src: url("/assets/fonts/GT Eesti Pro Display/gteestiprodisplay_light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Eesti Pro Display";
+  src: url("/assets/fonts/GT Eesti Pro Display/gteestiprodisplay_regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Eesti Pro Display";
+  src: url("/assets/fonts/GT Eesti Pro Display/gteestiprodisplay_medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Eesti Pro Display";
+  src: url("/assets/fonts/GT Eesti Pro Display/gteestiprodisplay_bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Eesti Pro Display";
+  src: url("/assets/fonts/GT Eesti Pro Display/gteestiprodisplay_ultrabold.otf") format("opentype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aquawax Fx Trial";
+  src: url("/assets/fonts/Aquawax Fx Trial/Aquawax-Fx-Medium-trial.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aquawax Fx Trial";
+  src: url("/assets/fonts/Aquawax Fx Trial/Aquawax-Fx-Bold-Italic-trial.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+.crash-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: url("/assets/brand/error-404-bg.svg") center/cover no-repeat, var(--color-bg);
+}
+.crash-screen__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 3.6vw, 32px);
+  color: var(--color-text);
+  margin: 0 0 12px;
+}
+.crash-screen__text {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  color: var(--color-text-soft);
+  max-width: 420px;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+.crash-screen__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.crash-screen__primary, .crash-screen__secondary {
+  height: 50px;
+  padding: 0 26px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-button);
+  font-weight: 700;
+  font-size: 15px;
+  border: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+.crash-screen__primary {
+  color: #fff;
+  background-color: var(--color-cta);
+}
+.crash-screen__primary:hover {
+  background-color: var(--color-cta-hover);
+}
+.crash-screen__secondary {
+  color: var(--color-text);
+  background: #fff;
+  border: 1.5px solid var(--color-border-strong);
+}
+.crash-screen__secondary:hover {
+  border-color: var(--color-cta);
+  color: var(--color-cta);
+}/*# sourceMappingURL=ErrorBoundary.css.map */

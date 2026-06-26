@@ -1,0 +1,269 @@
+:root {
+  --color-primary: #188eaf;
+  --color-primary-dark: #136e88;
+  --color-accent: #26c5bf;
+  --color-accent-soft: #e3f7f6;
+  --color-cta: #865bbf;
+  --color-cta-hover: #714aa6;
+  --color-cta-soft: #efe6fb;
+  --color-sale: #d46e60;
+  --color-discount: #f09286;
+  --color-success: #3aa66f;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-text: #16191c;
+  --color-text-soft: #565a5f;
+  --color-muted: #94989d;
+  --color-border: #e8e9ec;
+  --color-border-strong: #d7d9dc;
+  --shadow-card: 0 2px 10px rgba(22, 25, 28, 0.06);
+  --shadow-card-hover: 0 14px 30px rgba(22, 25, 28, 0.12);
+  --shadow-panel: 0 4px 24px rgba(22, 25, 28, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-brand: 'Yiggivoo UC', 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'GT Eesti Pro Display', 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'Neris SemiBold', 'Inter', 'Segoe UI', sans-serif;
+  --font-button: 'Aquawax Fx Trial', 'Manrope', 'Segoe UI', sans-serif;
+  --font-numeric: 'Manrope', 'Inter', -apple-system, system-ui, sans-serif;
+  --page-max: 1280px;
+  --gap-xs: 8px;
+  --gap-sm: 16px;
+  --gap-md: 24px;
+  --gap-lg: 40px;
+  --transition-fast: 0.15s ease;
+  --transition: 0.25s ease;
+}
+
+.cart {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  margin: 0;
+  border: 1px solid var(--color-border);
+  padding: 14px;
+  width: 100%;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+}
+.cart:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+.cart:hover .cart__photo {
+  transform: scale(1.04);
+}
+.cart__photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg);
+  margin-bottom: 12px;
+}
+.cart__photo {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.cart__ribbon {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--color-cta);
+  color: #fff;
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+}
+.cart__favorite {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+.cart__favorite:hover {
+  color: var(--color-sale);
+  transform: scale(1.08);
+}
+.cart__favorite--active {
+  color: var(--color-sale);
+}
+.cart__favorite--active svg path {
+  fill: currentColor;
+}
+.cart__prises {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.cart__sale {
+  font-family: var(--font-numeric);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.2px;
+  padding: 0;
+  margin: 0;
+  color: var(--color-sale);
+}
+.cart__price {
+  font-family: var(--font-numeric);
+  font-weight: 500;
+  font-size: 14.5px;
+  letter-spacing: 0.2px;
+  padding: 0;
+  margin: 0;
+  color: var(--color-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.3px;
+}
+.cart__discount {
+  font-family: var(--font-numeric);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+  background: var(--color-discount);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+}
+.cart__seller {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-muted);
+  margin: 10px 0 2px;
+  padding: 0;
+}
+.cart__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+  min-height: 39px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cart__review {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 8px 0 12px;
+  padding: 0;
+}
+.cart__star {
+  margin-right: 3px;
+}
+.cart__rating {
+  font-family: var(--font-numeric);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+  margin-right: 6px;
+}
+.cart__review-icon {
+  margin-right: 4px;
+}
+.cart__review-text {
+  font-family: var(--font-numeric);
+  font-size: 12.5px;
+  color: var(--color-muted);
+  margin: 0;
+  padding: 0;
+}
+.cart__stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 46px;
+  margin-top: auto;
+  background: var(--color-cta-soft);
+  border-radius: var(--radius-sm);
+  padding: 0 6px;
+}
+.cart__stepper-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--color-cta);
+  font-family: var(--font-numeric);
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--transition-fast);
+}
+.cart__stepper-btn:hover {
+  background-color: var(--color-cta);
+  color: #fff;
+}
+.cart__stepper-qty {
+  font-family: var(--font-numeric);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-cta-hover);
+  text-align: center;
+  flex: 1;
+}
+.cart__button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  margin-top: auto;
+  color: #fff;
+  background-color: var(--color-cta);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  transition: background-color var(--transition-fast);
+}
+.cart__button:hover {
+  background-color: var(--color-cta-hover);
+}
+.cart__button:active {
+  transform: translateY(1px);
+}/*# sourceMappingURL=Card.css.map */

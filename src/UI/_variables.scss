@@ -1,0 +1,97 @@
+// ============================================================
+// Tovario — единая система дизайн-токенов.
+// Палитра выросла из исходного бренда (тиал + мятный + фиолетовый
+// CTA + коралловые акценты для цен), но приведена к одной системе
+// переменных, чтобы дизайн было легко поддерживать и адаптировать.
+// ============================================================
+
+:root {
+  // --- Цвет -----------------------------------------------------
+  --color-primary: #188eaf; // тиал — header/footer, бренд
+  --color-primary-dark: #136e88;
+  --color-accent: #26c5bf; // мятный — баннер, акценты
+  --color-accent-soft: #e3f7f6;
+  --color-cta: #865bbf; // фиолетовый — основные кнопки действия
+  --color-cta-hover: #714aa6;
+  --color-cta-soft: #efe6fb;
+  --color-sale: #d46e60; // цена со скидкой
+  --color-discount: #f09286; // бейдж скидки
+  --color-success: #3aa66f;
+
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-text: #16191c;
+  --color-text-soft: #565a5f;
+  --color-muted: #94989d;
+  --color-border: #e8e9ec;
+  --color-border-strong: #d7d9dc;
+
+  // --- Тень / форма ----------------------------------------------
+  --shadow-card: 0 2px 10px rgba(22, 25, 28, 0.06);
+  --shadow-card-hover: 0 14px 30px rgba(22, 25, 28, 0.12);
+  --shadow-panel: 0 4px 24px rgba(22, 25, 28, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  // --- Типографика -------------------------------------------------
+  // Исходная система шрифтов бренда Tovario — четыре роли. Реальные файлы
+  // (см. public/assets/fonts/README.md) подключаются через @font-face в
+  // fonts.scss; если файла нет, браузер прозрачно уходит на следующий шрифт
+  // в списке, поэтому сайт одинаково хорошо выглядит и до, и после того,
+  // как шрифты будут добавлены.
+  --font-brand: 'Yiggivoo UC', 'Manrope', 'Segoe UI', sans-serif; // только логотип «Tovario»
+  --font-display: 'GT Eesti Pro Display', 'Manrope', 'Segoe UI', sans-serif; // заголовки, цены, контент
+  --font-body: 'Neris SemiBold', 'Inter', 'Segoe UI', sans-serif; // навигация, шапка, подвал, служебный текст
+  --font-button: 'Aquawax Fx Trial', 'Manrope', 'Segoe UI', sans-serif; // все кнопки-действия
+
+  // Некоторые «трульные»/декоративные брендовые шрифты (особенно Aquawax —
+  // это trial-версия) часто умышленно не включают цифры. Поэтому для любого
+  // текста, где цифры — это суть содержимого (счётчики, цены, остатки,
+  // количество), используем шрифт, который точно их поддерживает, и никогда
+  // не уходим в брендовые шрифты.
+  --font-numeric: 'Manrope', 'Inter', -apple-system, system-ui, sans-serif;
+
+  // --- Сетка -------------------------------------------------------
+  --page-max: 1280px;
+  --gap-xs: 8px;
+  --gap-sm: 16px;
+  --gap-md: 24px;
+  --gap-lg: 40px;
+
+  // --- Переходы ------------------------------------------------------
+  --transition-fast: 0.15s ease;
+  --transition: 0.25s ease;
+}
+
+// --- Точки перелома (используются через @include from файлов) -------
+$bp-desktop: 1280px;
+$bp-tablet: 1024px;
+$bp-mobile: 720px;
+$bp-small: 480px;
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
+
+@mixin small {
+  @media (max-width: #{$bp-small}) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
